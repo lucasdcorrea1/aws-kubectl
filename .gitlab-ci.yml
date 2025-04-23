@@ -1,0 +1,14 @@
+image: docker:latest
+
+services:
+  - docker:dind
+
+stages:
+  - build
+
+build-image:
+  stage: build
+  script:
+    - docker build -t registry.gitlab.com/whodo-projects/docker/aws-kubectl:latest .
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" $CI_REGISTRY --password-stdin
+    - docker push registry.gitlab.com/whodo-projects/docker/aws-kubectl:latest
